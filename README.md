@@ -2,7 +2,7 @@
 
 A C-based implementation of an **LRU (Least Recently Used) Cache** using a **Hash Table** and **Doubly Linked List**. The project demonstrates how cache eviction can be implemented efficiently with **O(1) average-time complexity** for both `get` and `put` operations.
 
-## 📌 Overview
+## Overview
 
 An LRU Cache stores a limited number of key-value pairs. When the cache reaches its maximum capacity, the item that has **not been used for the longest time** is removed to make space for a new item.
 
@@ -11,7 +11,7 @@ An LRU Cache stores a limited number of key-value pairs. When the cache reaches 
 If the cache capacity is `3`:
 
 ```text
-Access:  10 → 20 → 30
+Access: 10 → 20 → 30
 
 Cache:
 10 ⇄ 20 ⇄ 30
@@ -37,9 +37,7 @@ If `20` is accessed again:
 LRU         MRU
 ```
 
----
-
-## 🏗️ Data Structures Used
+## Data Structures Used
 
 ### 1. Hash Table
 
@@ -67,24 +65,22 @@ HEAD
 * Tail → Least Recently Used
 * `prev` and `next` pointers allow O(1) insertion/removal.
 
----
-
-## ⚙️ How It Works
+## How It Works
 
 The cache combines both structures:
 
 ```text
               Hash Table
-                  │
-                  │ O(1) lookup
-                  ▼
-            ┌───────────┐
-            │ Cache Node│
-            └─────┬─────┘
-                  │
-                  ▼
+                  |
+                  | O(1) lookup
+                  v
+            +-----------+
+            | Cache Node|
+            +-----+-----+
+                  |
+                  v
        Doubly Linked List
-       
+
 HEAD ⇄ A ⇄ B ⇄ C ⇄ TAIL
  ↑                   ↑
 MRU                 LRU
@@ -98,9 +94,7 @@ The doubly linked list answers:
 
 > "Which item was used most recently?"
 
----
-
-## 🔑 Main Operations
+## Main Operations
 
 ### `get(key)`
 
@@ -136,9 +130,7 @@ If the key is new:
    * Remove the node at the tail.
    * Delete it from the hash table.
 
----
-
-## ⏱️ Complexity
+## Complexity
 
 | Operation  | Average Time | Space |
 | ---------- | -----------: | ----: |
@@ -149,22 +141,20 @@ If the key is new:
 
 The O(1) average complexity is achieved by combining the hash table with the doubly linked list.
 
----
-
-## 💡 Why Both Data Structures?
+## Why Both Data Structures?
 
 Using only a hash table:
 
 ```text
-Fast lookup ✅
-Track usage order ❌
+Fast lookup: Yes
+Track usage order: No
 ```
 
 Using only a linked list:
 
 ```text
-Track usage order ✅
-Fast lookup ❌
+Track usage order: Yes
+Fast lookup: No
 ```
 
 Combining them gives:
@@ -179,9 +169,7 @@ Fast lookup + Fast ordering
 O(1) average get/put
 ```
 
----
-
-## 🧠 Key Concepts Demonstrated
+## Key Concepts Demonstrated
 
 * Hash Tables
 * Doubly Linked Lists
@@ -193,17 +181,13 @@ O(1) average get/put
 * Time and space complexity
 * O(1) average-time operations
 
----
-
-## 🛠️ Technologies
+## Technologies
 
 * **Language:** C
 * **Data Structures:** Hash Table, Doubly Linked List
 * **Memory Management:** Dynamic memory allocation
 
----
-
-## 🚀 How to Run
+## How to Run
 
 Clone the repository:
 
@@ -224,11 +208,9 @@ Run:
 ./lru_cache
 ```
 
-> Replace `lru_cache.c` with the actual source filename in the repository if different.
+Replace `lru_cache.c` with the actual source filename if different.
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
 LRU-Cache-Simulator/
@@ -238,9 +220,7 @@ LRU-Cache-Simulator/
 └── ...
 ```
 
----
-
-## 🎯 Project Objective
+## Project Objective
 
 The objective of this project was to understand the internal implementation of an **LRU cache** and demonstrate how combining complementary data structures can achieve efficient operations.
 
